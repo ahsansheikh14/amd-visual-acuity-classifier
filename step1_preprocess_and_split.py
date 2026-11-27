@@ -7,6 +7,7 @@ What this script does (each step is logged to reports/preprocessing_log.md):
   3. Remove rows where the OCT scan features are missing.
   4. Remove the few rows with missing demographics.
   5. Remove exact duplicate rows.
+  5b. Remove failed OCT segmentations (retina volume implausibly small).
   6. Feature engineering: IsFirstTreatedEye = (Eye == FirstTreatedEye).
   7. Split by eye ID (GroupShuffleSplit): every visit of one eye goes either
      to TRAIN or to TEST, never both -> no data leakage.
@@ -64,6 +65,10 @@ def main():
 
     df = df.drop_duplicates()
     snapshot(df, "4. Drop exact duplicate rows")
+
+    df = df[(df["Neurosensory"] >= C.MIN_NEUROSENSORY) & (df["RPE"] >= C.MIN_RPE)]
+    snapshot(df, f"5. Drop failed segmentations (Neurosensory < {C.MIN_NEUROSENSORY:,} "
+                 f"or RPE < {C.MIN_RPE:,} voxels; a normal retina is ~6M)")
 
     # Feature engineering: is this the eye that was treated first?
     df["IsFirstTreatedEye"] = (df["Eye"] == df["FirstTreatedEye"]).map({True: "Yes", False: "No"})

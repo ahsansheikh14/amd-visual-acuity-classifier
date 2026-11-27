@@ -32,6 +32,7 @@ Raw file: `AMD_longitudinal_MEH_v4.csv`, 169,716 rows x 16 columns
 | 2. Drop rows without OCT measurements (no scan that visit) | 115,332 | 3,212 |
 | 3. Drop rows with missing gender / first-treated eye / age | 115,332 | 3,212 |
 | 4. Drop exact duplicate rows | 115,332 | 3,212 |
+| 5. Drop failed segmentations (Neurosensory < 1,000,000 or RPE < 100,000 voxels; a normal retina is ~6M) | 115,036 | 3,212 |
 
 Feature engineering: `FirstTreatedEye` replaced by `IsFirstTreatedEye` (Yes if this row's eye is the first treated eye). `ID` is kept only for grouping; it is NOT used as a model feature.
 
@@ -43,8 +44,8 @@ A random row-wise split would put visits of the same eye in both sets, letting t
 
 | Set | Rows | Eyes | % of rows |
 |---|---|---|---|
-| Train | 92,590 | 2,569 | 80.3% |
-| Test | 22,742 | 643 | 19.7% |
+| Train | 92,369 | 2,569 | 80.3% |
+| Test | 22,667 | 643 | 19.7% |
 
 Eyes shared between train and test: **0** (leakage check passed)
 
@@ -52,9 +53,9 @@ Eyes shared between train and test: **0** (leakage check passed)
 
 | grouped_VA | Train rows | Train % | Test rows | Test % |
 |---|---|---|---|---|
-| 0-35 | 13,811 | 14.9% | 3,884 | 17.1% |
-| 36-52 | 10,840 | 11.7% | 2,552 | 11.2% |
-| 53-69 | 23,684 | 25.6% | 6,251 | 27.5% |
-| ge70 | 44,255 | 47.8% | 10,055 | 44.2% |
+| 0-35 | 13,699 | 14.8% | 3,832 | 16.9% |
+| 36-52 | 10,816 | 11.7% | 2,549 | 11.2% |
+| 53-69 | 23,638 | 25.6% | 6,240 | 27.5% |
+| ge70 | 44,216 | 47.9% | 10,046 | 44.3% |
 
 Saved: `data/train.csv`, `data/test.csv`, `data/clean_full.csv`

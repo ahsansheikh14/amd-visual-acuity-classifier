@@ -28,6 +28,15 @@ OCT_FEATURES = [
 ]
 NUMERIC_FEATURES = OCT_FEATURES + ["DaysSinceBaseline"]
 
+# Lesion / fluid volumes are heavily right-skewed (many zeros, long tail) -> log1p.
+# Neurosensory and RPE (normal retinal layers) are roughly symmetric -> scaled only.
+LOG_FEATURES = ["IRF", "SRF", "SHRM", "Drusenoid_PED", "Serous_PED", "Fibrovascular_PED"]
+LINEAR_FEATURES = ["Neurosensory", "RPE", "DaysSinceBaseline"]
+
+# Scans below these volumes are failed segmentations (a real retina is ~6M voxels)
+MIN_NEUROSENSORY = 1_000_000
+MIN_RPE = 100_000
+
 # Patient / demographic features
 CATEGORICAL_FEATURES = ["Eye", "IsFirstTreatedEye", "Gender", "grouped_ethnicity"]
 AGE_COL = "grouped_age"
