@@ -1,0 +1,19 @@
+{
+  "train_rows": 92590,
+  "test_rows": 22742,
+  "train_eyes": 2569,
+  "test_eyes": 643,
+  "overlapping_eyes": 0,
+  "train_class_counts": {
+    "0-35": 13811,
+    "36-52": 10840,
+    "53-69": 23684,
+    "ge70": 44255
+  },
+  "test_class_counts": {
+    "0-35": 3884,
+    "36-52": 2552,
+    "53-69": 6251,
+    "ge70": 10055
+  }
+}

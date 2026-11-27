@@ -1,0 +1,36 @@
+"""Shared settings: file paths, column groups and the target class order."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RAW_CSV = ROOT / "AMD_longitudinal_MEH_v4.csv"
+
+DATA_DIR = ROOT / "data"
+TRAIN_CSV = DATA_DIR / "train.csv"
+TEST_CSV = DATA_DIR / "test.csv"
+CLEAN_CSV = DATA_DIR / "clean_full.csv"
+
+FIG_DIR = ROOT / "figures"
+REPORT_DIR = ROOT / "reports"
+MODEL_DIR = ROOT / "models"
+
+RANDOM_STATE = 42
+TEST_SIZE = 0.20          # 20% of EYES (not rows) go to the test set
+
+ID_COL = "ID"
+TARGET = "grouped_VA"
+# Ordered from worst to best vision (ETDRS letters)
+CLASS_ORDER = ["0-35", "36-52", "53-69", "ge70"]
+
+# Retinal biomarkers: voxel counts from OCT segmentation
+OCT_FEATURES = [
+    "Neurosensory", "RPE", "IRF", "SRF", "SHRM",
+    "Drusenoid_PED", "Serous_PED", "Fibrovascular_PED",
+]
+NUMERIC_FEATURES = OCT_FEATURES + ["DaysSinceBaseline"]
+
+# Patient / demographic features
+CATEGORICAL_FEATURES = ["Eye", "IsFirstTreatedEye", "Gender", "grouped_ethnicity"]
+AGE_COL = "grouped_age"
+AGE_ORDER = ["50-59", "60-69", "70-79", "ge80"]   # ordinal
+
+ALL_FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES + [AGE_COL]
