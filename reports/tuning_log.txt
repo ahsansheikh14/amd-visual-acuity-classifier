@@ -1,0 +1,25 @@
+=== Tuning Gradient Boosting: 15 candidates x 5 folds = 75 fits ===
+Fitting 5 folds for each of 15 candidates, totalling 75 fits
+    done in 13.5 min
+ min_samples_leaf  max_leaf_nodes  max_iter  learning_rate  l2_regularization  mean_test_score  std_test_score  mean_train_score    gap
+               50              63       100           0.03                0.1           0.4881          0.0036            0.6150 0.1270
+               20              15       100           0.05                0.1           0.4879          0.0036            0.5444 0.0565
+               20              31       100           0.03                0.1           0.4877          0.0027            0.5646 0.0769
+              200              15       100           0.05                0.0           0.4864          0.0038            0.5418 0.0554
+              100              63       100           0.03                0.1           0.4856          0.0031            0.6100 0.1244
+    default 0.484 -> tuned 0.488
+
+=== Tuning Random Forest: 6 candidates x 5 folds = 30 fits ===
+Fitting 5 folds for each of 6 candidates, totalling 30 fits
+    done in 18.9 min
+ n_estimators  min_samples_leaf max_features  max_depth  mean_test_score  std_test_score  mean_train_score    gap
+          300                20         sqrt         25           0.4876          0.0038            0.7042 0.2166
+          300                10          0.5         15           0.4869          0.0045            0.7766 0.2898
+          200                10          0.5         15           0.4868          0.0053            0.7756 0.2888
+          300                10          0.5         25           0.4860          0.0049            0.8223 0.3363
+          200                 5          0.5         15           0.4855          0.0042            0.8396 0.3541
+    default 0.487 -> tuned 0.488
+
+FINAL MODEL: Gradient Boosting
+Reason: Validation macro-F1 differs by only 0.0005 (< 0.005), so the model with the smaller train-validation gap was chosen.
+saved figures/12_tuning_results.png

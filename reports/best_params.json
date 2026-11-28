@@ -1,0 +1,31 @@
+{
+  "final_model": "Gradient Boosting",
+  "reason": "Validation macro-F1 differs by only 0.0005 (< 0.005), so the model with the smaller train-validation gap was chosen.",
+  "finalists": {
+    "Gradient Boosting": {
+      "val_f1": 0.4880760371800522,
+      "val_std": 0.003649615247004377,
+      "train_f1": 0.615036546570731,
+      "default_val_f1": 0.484,
+      "params": {
+        "min_samples_leaf": 50,
+        "max_leaf_nodes": 63,
+        "max_iter": 100,
+        "learning_rate": 0.03,
+        "l2_regularization": 0.1
+      }
+    },
+    "Random Forest": {
+      "val_f1": 0.48762048520494794,
+      "val_std": 0.0037682726621048354,
+      "train_f1": 0.7041885094231964,
+      "default_val_f1": 0.487,
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 20,
+        "max_features": "sqrt",
+        "max_depth": 25
+      }
+    }
+  }
+}
