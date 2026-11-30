@@ -1,0 +1,49 @@
+{
+  "model": "Gradient Boosting",
+  "params": {
+    "min_samples_leaf": 50,
+    "max_leaf_nodes": 63,
+    "max_iter": 100,
+    "learning_rate": 0.03,
+    "l2_regularization": 0.1
+  },
+  "features": [
+    "Neurosensory",
+    "RPE",
+    "IRF",
+    "SRF",
+    "SHRM",
+    "Drusenoid_PED",
+    "Serous_PED",
+    "Fibrovascular_PED",
+    "DaysSinceBaseline",
+    "Eye",
+    "IsFirstTreatedEye",
+    "Gender",
+    "grouped_ethnicity",
+    "grouped_age"
+  ],
+  "classes": [
+    "0-35",
+    "36-52",
+    "53-69",
+    "ge70"
+  ],
+  "test_metrics": {
+    "accuracy": 0.5311686592844223,
+    "balanced_accuracy": 0.49153917675118153,
+    "f1_macro": 0.483098797747689,
+    "within_one_class": 0.8692372170997485
+  },
+  "test_f1_macro_95ci": [
+    0.4657612808652909,
+    0.5001226042815611
+  ],
+  "roc_auc": {
+    "0-35": 0.881585095375564,
+    "36-52": 0.7100350380772275,
+    "53-69": 0.6526850045968723,
+    "ge70": 0.8172516005646666
+  },
+  "cv_f1_macro": 0.4880760371800522
+}
