@@ -14,9 +14,9 @@ REPORT_DIR = ROOT / "reports"
 MODEL_DIR = ROOT / "models"
 
 RANDOM_STATE = 42
-TEST_SIZE = 0.20          # 20% of EYES (not rows) go to the test set
+TEST_SIZE = 0.20          # 20% of PATIENTS (not rows) go to the test set
 
-ID_COL = "ID"
+ID_COL = "ID"              # patient ID (both eyes of a patient share it)
 TARGET = "grouped_VA"
 # Ordered from worst to best vision (ETDRS letters)
 CLASS_ORDER = ["0-35", "36-52", "53-69", "ge70"]

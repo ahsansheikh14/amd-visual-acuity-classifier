@@ -6,7 +6,7 @@ Finalists: Random Forest (val macro-F1 0.487) and Gradient Boosting (0.484).
 Method: RandomizedSearchCV
   - tries N random combinations ("candidates") from a grid of settings
   - scores every candidate with the SAME 5-fold StratifiedGroupKFold as 3c
-    (still training set only, eyes never shared between folds)
+    (still training set only, patients never shared between folds)
   - scoring = macro-F1
 
 Selection rule for the final model (decided BEFORE looking at results):

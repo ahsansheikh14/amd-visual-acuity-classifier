@@ -9,8 +9,8 @@ What this script does (each step is logged to reports/preprocessing_log.md):
   5. Remove exact duplicate rows.
   5b. Remove failed OCT segmentations (retina volume implausibly small).
   6. Feature engineering: IsFirstTreatedEye = (Eye == FirstTreatedEye).
-  7. Split by eye ID (GroupShuffleSplit): every visit of one eye goes either
-     to TRAIN or to TEST, never both -> no data leakage.
+  7. Split by patient ID (GroupShuffleSplit): every visit of a patient (both
+     eyes) goes either to TRAIN or to TEST, never both -> no data leakage.
   8. Save data/train.csv and data/test.csv plus a split summary.
 
 Encoding / scaling is NOT done here. It is fitted on the training set only
@@ -50,7 +50,7 @@ def main():
         log(f"| {col} | {n:,} | {100 * n / len(df):.1f}% |")
 
     log("\n## Cleaning steps\n")
-    log("| Step | Rows left | Eyes (IDs) left |")
+    log("| Step | Rows left | Patients (IDs) left |")
     log("|---|---|---|")
     snapshot(df, "0. Raw data")
 
@@ -84,9 +84,10 @@ def main():
     df.to_csv(C.CLEAN_CSV, index=False)
 
     # ---------- Group-aware split ----------
-    log("\n## Train/test split (grouped by eye ID)\n")
-    log("A random row-wise split would put visits of the same eye in both sets, "
-        "letting the model memorise individual eyes. We therefore use "
+    log("\n## Train/test split (grouped by patient ID)\n")
+    log("A random row-wise split would put visits of the same patient in both sets, "
+        "letting the model memorise individual patients. `ID` identifies a patient "
+        "(both eyes share it), so we use "
         f"`GroupShuffleSplit(test_size={C.TEST_SIZE}, random_state={C.RANDOM_STATE})` "
         "with `groups=ID`.\n")
 
@@ -95,13 +96,13 @@ def main():
     train, test = df.iloc[train_idx], df.iloc[test_idx]
 
     overlap = set(train[C.ID_COL]) & set(test[C.ID_COL])
-    assert not overlap, "Leakage! An eye appears in both sets."
+    assert not overlap, "Leakage! A patient appears in both sets."
 
-    log("| Set | Rows | Eyes | % of rows |")
+    log("| Set | Rows | Patients | % of rows |")
     log("|---|---|---|---|")
     for name, part in [("Train", train), ("Test", test)]:
         log(f"| {name} | {len(part):,} | {part[C.ID_COL].nunique():,} | {100 * len(part) / len(df):.1f}% |")
-    log(f"\nEyes shared between train and test: **{len(overlap)}** (leakage check passed)\n")
+    log(f"\nPatients shared between train and test: **{len(overlap)}** (leakage check passed)\n")
 
     log("### Class distribution\n")
     log("| grouped_VA | Train rows | Train % | Test rows | Test % |")

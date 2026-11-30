@@ -76,9 +76,9 @@ def fig_class_distribution(clean):
 def fig_train_test(train, test):
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.3), gridspec_kw={"width_ratios": [1, 1.6]})
 
-    # (a) rows and eyes in each set
+    # (a) rows and patients in each set
     ax = axes[0]
-    labels = ["Rows (visits)", "Eyes (IDs)"]
+    labels = ["Rows (visits)", "Patients (IDs)"]
     tr = [len(train), train[C.ID_COL].nunique()]
     te = [len(test), test[C.ID_COL].nunique()]
     x = np.arange(2)
@@ -89,7 +89,7 @@ def fig_train_test(train, test):
     ax.set_xticks(x, labels)
     ax.set_yscale("log")
     ax.set_ylabel("Count (log scale)")
-    ax.set_title("Train vs test size\n(split by eye ID, 0 shared eyes)")
+    ax.set_title("Train vs test size\n(split by patient ID, 0 shared patients)")
     ax.legend(frameon=False)
     ax.grid(axis="x", visible=False)
 
@@ -117,9 +117,9 @@ def fig_visits_per_eye(clean):
     ax.hist(v, bins=40, color=TRAIN_C, edgecolor="white", linewidth=1)
     ax.axvline(v.median(), color=TEXT, ls="--", lw=1.2)
     ax.text(v.median() + 2, ax.get_ylim()[1] * 0.9, f"median = {v.median():.0f} visits", fontsize=9)
-    ax.set_xlabel("Visits per eye")
-    ax.set_ylabel("Number of eyes")
-    ax.set_title("Each eye has many visits -> rows are NOT independent\n(why a group-wise split is required)")
+    ax.set_xlabel("Visits per patient (both eyes combined)")
+    ax.set_ylabel("Number of patients")
+    ax.set_title("Each patient has many visits -> rows are NOT independent\n(why a group-wise split is required)")
     ax.grid(axis="x", visible=False)
     save(fig, "04_visits_per_eye.png")
 

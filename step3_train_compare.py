@@ -62,8 +62,8 @@ MODELS = {
 
 
 def show_folds(cv, X, y, groups):
-    """Print what each CV fold looks like, proving no eye is in both parts."""
-    print(f"{'fold':<5}{'train rows':>11}{'val rows':>10}{'train eyes':>12}{'val eyes':>10}{'shared eyes':>13}   val class %")
+    """Print what each CV fold looks like, proving no patient is in both parts."""
+    print(f"{'fold':<5}{'train rows':>11}{'val rows':>10}{'train pts':>12}{'val pts':>10}{'shared pts':>13}   val class %")
     for i, (tr, va) in enumerate(cv.split(X, y, groups), 1):
         shared = len(set(groups.iloc[tr]) & set(groups.iloc[va]))
         dist = y.iloc[va].value_counts(normalize=True).reindex(C.CLASS_ORDER).mul(100).round(0).astype(int).astype(object)

@@ -28,11 +28,11 @@ import config as C
 
 
 def load_xy(path):
-    """Read a CSV and split it into X (features), y (target), groups (eye IDs)."""
+    """Read a CSV and split it into X (features), y (target), groups (patient IDs)."""
     df = pd.read_csv(path)
     X = df[C.ALL_FEATURES]          # only the 14 input columns; ID is NOT a feature
     y = df[C.TARGET]                # the label we want to predict
-    groups = df[C.ID_COL]           # used only to keep each eye in one CV fold
+    groups = df[C.ID_COL]           # used only to keep each patient in one CV fold
     return X, y, groups
 
 
@@ -61,7 +61,7 @@ if __name__ == "__main__":
     X_train, y_train, groups = load_xy(C.TRAIN_CSV)
     print(f"X_train shape: {X_train.shape}   (rows, input columns)")
     print(f"y_train shape: {y_train.shape}")
-    print(f"distinct eyes in train: {groups.nunique()}\n")
+    print(f"distinct patients in train: {groups.nunique()}\n")
 
     sample = X_train.iloc[:3]
     print("BEFORE preprocessing (3 raw rows):")

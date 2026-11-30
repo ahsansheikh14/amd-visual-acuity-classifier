@@ -25,7 +25,7 @@ Raw file: `AMD_longitudinal_MEH_v4.csv`, 169,716 rows x 16 columns
 
 ## Cleaning steps
 
-| Step | Rows left | Eyes (IDs) left |
+| Step | Rows left | Patients (IDs) left |
 |---|---|---|
 | 0. Raw data | 169,716 | 3,359 |
 | 1. Drop rows without grouped_VA (no label to learn from) | 141,741 | 3,358 |
@@ -38,16 +38,16 @@ Feature engineering: `FirstTreatedEye` replaced by `IsFirstTreatedEye` (Yes if t
 
 Sanity check: negative voxel counts = 0
 
-## Train/test split (grouped by eye ID)
+## Train/test split (grouped by patient ID)
 
-A random row-wise split would put visits of the same eye in both sets, letting the model memorise individual eyes. We therefore use `GroupShuffleSplit(test_size=0.2, random_state=42)` with `groups=ID`.
+A random row-wise split would put visits of the same patient in both sets, letting the model memorise individual patients. `ID` identifies a patient (both eyes share it), so we use `GroupShuffleSplit(test_size=0.2, random_state=42)` with `groups=ID`.
 
-| Set | Rows | Eyes | % of rows |
+| Set | Rows | Patients | % of rows |
 |---|---|---|---|
 | Train | 92,369 | 2,569 | 80.3% |
 | Test | 22,667 | 643 | 19.7% |
 
-Eyes shared between train and test: **0** (leakage check passed)
+Patients shared between train and test: **0** (leakage check passed)
 
 ### Class distribution
 
